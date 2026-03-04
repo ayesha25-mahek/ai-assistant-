@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html>
+<head><title>AI Assistant</title></head>
+<body>
+    <h1>🤖 AI Reminder Bot</h1>
+    <div id="chat" style="height:300px;overflow-y:scroll;border:1px solid #ccc;padding:10px;"></div>
+    <input id="message" placeholder="Meeting 4pm today" style="width:70%;">
+    <button onclick="sendMessage()">Send</button>
+    
+    <script>
+    function addMessage(sender, text) {
+        document.getElementById('chat').innerHTML += `<p><b>${sender}:</b> ${text}</p>`;
+        document.getElementById('chat').scrollTop = document.getElementById('chat').scrollHeight;
+    }
+    
+    async function sendMessage() {
+        const msg = document.getElementById('message').value;
+        addMessage('You', msg);
+        document.getElementById('message').value = '';
+        
+        const res = await fetch('/chat/', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: msg})
+        });
+        const data = await res.json();
+        addMessage('AI', data.reply);
+    }
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Assistant</title>
+    <script>
+        async function sendMessage() {
+            const msgInput = document.getElementById("message");
+            const msg = msgInput.value;
+            msgInput.value = "";
+
+            const res = await fetch("/chat/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({message: msg})
+            });
+            const data = await res.json();
+            const chatBox = document.getElementById("chat-box");
+            chatBox.innerHTML += `<p><b>You:</b> ${msg}</p><p><b>AI:</b> ${data.reply}</p>`;
+        }
+    </script>
+</head>
+<body>
+    <h1>Hello, your AI assistant is working 🚀</h1>
+    <div id="chat-box" style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:scroll;"></div>
+    <input type="text" id="message" placeholder="Type your message">
+    <button onclick="sendMessage()">Send</button>
+    {% csrf_token %}
+</body>
+</html>
